@@ -170,6 +170,9 @@
         <button id="tab-openings" class="nav-tab shrink-0 rounded-lg px-3 py-2 text-xs font-semibold transition sm:text-sm text-slate-300 hover:bg-slate-800" data-tab="openings">
           <span class="flex items-center gap-1.5"><i data-lucide="compass" class="h-4 w-4"></i>Openings</span>
         </button>
+        <button id="tab-scenarios" class="nav-tab shrink-0 rounded-lg px-3 py-2 text-xs font-semibold transition sm:text-sm text-slate-300 hover:bg-slate-800" data-tab="scenarios">
+          <span class="flex items-center gap-1.5"><i data-lucide="target" class="h-4 w-4"></i>Scenarios</span>
+        </button>
       </nav>
 
       <div class="flex items-center gap-2">
@@ -247,7 +250,7 @@
       </div>
 
       <!-- 4 Feature Pillars -->
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <button class="home-card group rounded-2xl border border-slate-800 bg-[#131a26] p-5 text-left hover:border-emerald-500/60 transition" data-go="learn">
           <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
             <i data-lucide="map" class="h-5 w-5"></i>
@@ -270,6 +273,14 @@
           </div>
           <h3 class="text-sm font-bold text-white group-hover:text-sky-300">52 Famous Master Games</h3>
           <p class="mt-1 text-xs leading-relaxed text-slate-400">Study Morphy, Anderssen, Rubinstein, Fischer &amp; Kasparov with move-by-move analysis.</p>
+        </button>
+
+        <button class="home-card group rounded-2xl border border-slate-800 bg-[#131a26] p-5 text-left hover:border-emerald-500/60 transition" data-go="scenarios">
+          <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500/15 text-rose-400">
+            <i data-lucide="target" class="h-5 w-5"></i>
+          </div>
+          <h3 class="text-sm font-bold text-white group-hover:text-rose-300">20 Key Scenarios</h3>
+          <p class="mt-1 text-xs leading-relaxed text-slate-400">Practice Checking, Mating, Tactical, Endgame &amp; Defensive sequences interactively.</p>
         </button>
 
         <button class="home-card group rounded-2xl border border-slate-800 bg-[#131a26] p-5 text-left hover:border-emerald-500/60 transition" data-go="play">
@@ -589,6 +600,38 @@
                 <button id="btn-op-prev" class="rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-800">← Prev Move</button>
                 <button id="btn-op-next" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500">Next Move →</button>
                 <span id="op-step-label" class="ml-auto text-xs font-semibold text-slate-400">Move 0 / 6</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCENARIOS PANEL -->
+        <div id="panel-scenarios" class="mode-panel hidden flex-col gap-4">
+          <div class="rounded-2xl border border-slate-800 bg-[#131a26] p-5">
+            <h2 class="text-base font-bold text-white mb-1">Checking, Mating &amp; Key Scenarios (20)</h2>
+            <p class="text-xs text-slate-400 mb-3">Play the moves directly on the board or step through Checking, Mating, Endgame &amp; Defensive sequences.</p>
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              <button class="sc-cat-btn rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-emerald-600 text-white" data-cat="all">All (20)</button>
+              <button class="sc-cat-btn rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-slate-800 text-slate-300" data-cat="checking">Checking (4)</button>
+              <button class="sc-cat-btn rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-slate-800 text-slate-300" data-cat="mating">Mating (5)</button>
+              <button class="sc-cat-btn rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-slate-800 text-slate-300" data-cat="tactical">Tactical (4)</button>
+              <button class="sc-cat-btn rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-slate-800 text-slate-300" data-cat="endgame">Endgame (4)</button>
+              <button class="sc-cat-btn rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-slate-800 text-slate-300" data-cat="defense">Defense (3)</button>
+            </div>
+            <div id="scenarios-list" class="grid grid-cols-1 gap-2 sm:grid-cols-2 max-h-52 overflow-y-auto scrollbar-thin pr-1 mb-4"></div>
+            <div id="scenario-detail" class="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <h3 id="scenario-name" class="text-base font-bold text-white">Perpetual Check Escape</h3>
+                <span id="scenario-badge" class="rounded bg-rose-500/15 px-2 py-0.5 text-[11px] font-semibold text-rose-300 uppercase">CHECKING</span>
+              </div>
+              <p id="scenario-moves-text" class="mt-1 font-mono text-xs text-emerald-400"></p>
+              <p id="scenario-idea" class="mt-2 text-xs leading-relaxed text-slate-300"></p>
+              <div id="scenario-feedback" class="mt-3 hidden rounded-lg px-3 py-2 text-xs font-semibold"></div>
+              <div class="mt-3 flex flex-wrap items-center gap-2">
+                <button id="btn-sc-prev" class="rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-800">← Prev Move</button>
+                <button id="btn-sc-next" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500">Next Move →</button>
+                <button id="btn-sc-reset" class="rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-800">Reset</button>
+                <span id="sc-step-label" class="ml-auto text-xs font-semibold text-slate-400">Move 0 / 5</span>
               </div>
             </div>
           </div>
@@ -1642,6 +1685,284 @@ const PUZZLES = [
   {"id":"p100","cat":"endgame","rating":1850,"title":"3v3 Pawn Breakthrough","prompt":"Sacrifice a pawn to force an unstoppable passed pawn!","fen":"8/5ppp/8/5PPP/8/8/8/4K2k w - - 0 1","sol":[{"fr":3,"fc":6,"tr":2,"tc":6}],"hint":"Play g6! Breaking through the pawn chain."}
 ];
 
+const SCENARIOS = [
+  {
+    "id": "sc1",
+    "cat": "checking",
+    "title": "Perpetual Check Escape",
+    "fen": "6k1/5pp1/8/3Q4/8/8/q7/6K1 w - - 0 1",
+    "moves": [
+      "d5d8",
+      "g8h7",
+      "d8d3",
+      "h7g8",
+      "d3d8"
+    ],
+    "san": "1. Qd8+ Kh7 2. Qd3+ Kg8 3. Qd8+",
+    "idea": "When down material (Black threatens ...Qa1#), force a draw by Perpetual Check! Keep checking the King back and forth so Black can never play ...Qa1#."
+  },
+  {
+    "id": "sc2",
+    "cat": "checking",
+    "title": "Double Check King Hunt",
+    "fen": "4k3/8/8/4N3/8/8/4R3/4K3 w - - 0 1",
+    "moves": [
+      "e5c6",
+      "e8f8",
+      "e2e8"
+    ],
+    "san": "1. Nc6+ Kf8 2. Re8+",
+    "idea": "A Double Check (1.Nc6+) forces the King to move—capturing or blocking is illegal when two pieces give check at once!"
+  },
+  {
+    "id": "sc3",
+    "cat": "checking",
+    "title": "Windmill Checking Sequence",
+    "fen": "6k1/5p1p/8/8/8/1B6/6R1/6K1 w - - 0 1",
+    "moves": [
+      "b3f7",
+      "g8h8",
+      "g2g8"
+    ],
+    "san": "1. Bxf7+ Kh8 2. Rg8#",
+    "idea": "Checks on the open g-file combined with a dark-squared Bishop create unstoppable discovered and direct checks."
+  },
+  {
+    "id": "sc4",
+    "cat": "checking",
+    "title": "Royal Skewer Check",
+    "fen": "4q3/8/4k3/8/8/8/R7/4K3 w - - 0 1",
+    "moves": [
+      "a2e2",
+      "e6d7",
+      "e2e8"
+    ],
+    "san": "1. Re2+ Kd7 2. Rxe8",
+    "idea": "Check the King along the file it shares with its Queen—once the King steps aside, you win the Queen for free."
+  },
+  {
+    "id": "sc5",
+    "cat": "mating",
+    "title": "Two-Rook Ladder Mate",
+    "fen": "4k3/8/8/8/8/8/R7/1R4K1 w - - 0 1",
+    "moves": [
+      "a2a7",
+      "e8d8",
+      "b1b8"
+    ],
+    "san": "1. Ra7 Kd8 2. Rb8#",
+    "idea": "One Rook cuts off the 7th rank while the second Rook delivers Checkmate on the 8th—the classic Ladder (Lawnmower) Mate."
+  },
+  {
+    "id": "sc6",
+    "cat": "mating",
+    "title": "Smothered Mate Pattern",
+    "fen": "3r3k/6pp/8/6N1/8/1Q6/8/6K1 w - - 0 1",
+    "moves": [
+      "b3g8",
+      "d8g8",
+      "g5f7"
+    ],
+    "san": "1. Qg8+ Rxg8 2. Nf7#",
+    "idea": "Sacrifice your Queen to force the enemy Rook to box in its own King, then jump your Knight for Smothered Checkmate!"
+  },
+  {
+    "id": "sc7",
+    "cat": "mating",
+    "title": "Greek Gift Mating Attack",
+    "fen": "r1bq1rk1/pppn1ppp/4pn2/3p4/2PP4/2NBPN2/PP3PPP/R1BQK2R w KQ - 0 8",
+    "moves": [
+      "d3h7",
+      "g8h7",
+      "f3g5",
+      "h7g8",
+      "d1h5"
+    ],
+    "san": "1. Bxh7+ Kxh7 2. Ng5+ Kg8 3. Qh5",
+    "idea": "Sacrifice the Bishop on h7, bring the Knight to g5 with check, and swing the Queen to h5 threatening Qh7#!"
+  },
+  {
+    "id": "sc8",
+    "cat": "mating",
+    "title": "Anastasia’s Mate Sequence",
+    "fen": "6rk/4N1pp/8/8/8/8/2B4R/6K1 w - - 0 1",
+    "moves": [
+      "h2h7"
+    ],
+    "san": "1. Rxh7#",
+    "idea": "Your Knight on e7 seals g8 and g6 while the Rook crashes through on h7 supported by your Bishop."
+  },
+  {
+    "id": "sc9",
+    "cat": "mating",
+    "title": "King & Queen Corner Mate",
+    "fen": "7k/8/5K2/3Q4/8/8/8/8 w - - 0 1",
+    "moves": [
+      "f6f7",
+      "h8h7",
+      "d5h5"
+    ],
+    "san": "1. Kf7! Kh7 2. Qh5#",
+    "idea": "Bring your King close to support the Queen on g7 without allowing Stalemate!"
+  },
+  {
+    "id": "sc10",
+    "cat": "tactical",
+    "title": "Deflection & Back-Rank Mate",
+    "fen": "4q1k1/2Q2ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+    "moves": [
+      "c7b8",
+      "e8b8",
+      "e1e8"
+    ],
+    "san": "1. Qb8! Qxb8 2. Rxe8#",
+    "idea": "Black’s Queen is tied to e8. Deflect it with 1.Qb8!—if Black captures, 2.Rxe8# is Checkmate."
+  },
+  {
+    "id": "sc11",
+    "cat": "tactical",
+    "title": "Decoy into Royal Fork",
+    "fen": "3q2k1/5pp1/8/6N1/8/8/8/6KR w - - 0 1",
+    "moves": [
+      "h1h8",
+      "g8h8",
+      "g5f7",
+      "h8g8",
+      "f7d8"
+    ],
+    "san": "1. Rh8+ Kxh8 2. Nxf7+ Kg8 3. Nxd8",
+    "idea": "Sacrifice the Rook on h8 to lure the King onto a Knight fork square, winning the Queen!"
+  },
+  {
+    "id": "sc12",
+    "cat": "tactical",
+    "title": "Pin & Pile-Up Win",
+    "fen": "4k3/4n3/8/8/8/2N5/4R3/4K3 w - - 0 1",
+    "moves": [
+      "c3d5",
+      "e8d8",
+      "e2e7"
+    ],
+    "san": "1. Nd5! Kd8 2. Rxe7",
+    "idea": "Never capture a pinned piece immediately if you can pile up more attackers on it first (\"PP on the PP\")."
+  },
+  {
+    "id": "sc13",
+    "cat": "tactical",
+    "title": "Clearance & Mate Threat",
+    "fen": "5rk1/5ppp/5n2/8/3B4/2Q5/8/6K1 w - - 0 1",
+    "moves": [
+      "d4f6",
+      "g7f6",
+      "c3g3",
+      "g8h8"
+    ],
+    "san": "1. Bxf6 gxf6 2. Qg3+ Kh8",
+    "idea": "Clear the diagonal with tempo by capturing the f6 defender, exposing Black’s King."
+  },
+  {
+    "id": "sc14",
+    "cat": "endgame",
+    "title": "Lucena Bridge Technique",
+    "fen": "3K4/3P1k2/8/8/8/8/r7/4R3 w - - 0 1",
+    "moves": [
+      "e1e4",
+      "a2d2",
+      "d8c7",
+      "d2c2",
+      "c7b6",
+      "c2b2",
+      "b6c5",
+      "b2c2",
+      "e4c4"
+    ],
+    "san": "1. Re4 Rd2 2. Kc7 Rc2+ 3. Kb6 Rb2+ 4. Kc5 Rc2+ 5. Rc4",
+    "idea": "Lift your Rook to the 4th rank first! When Black checks your King, step down and block the checks with your Rook to promote."
+  },
+  {
+    "id": "sc15",
+    "cat": "endgame",
+    "title": "Philidor 3rd-Rank Defense",
+    "fen": "4k3/8/4P3/4K3/8/8/1r6/5R2 b - - 0 1",
+    "moves": [
+      "b2b6",
+      "e5f6",
+      "b6b7"
+    ],
+    "san": "1... Rb6! 2. Kf6 Rb7",
+    "idea": "Keep your Rook on the 3rd rank (6th from Black’s side) to cut off the enemy King from advancing in front of its pawn."
+  },
+  {
+    "id": "sc16",
+    "cat": "endgame",
+    "title": "King & Pawn Opposition",
+    "fen": "8/4k3/8/3K4/4P3/8/8/8 w - - 0 1",
+    "moves": [
+      "d5e5",
+      "e7d7",
+      "e5f6",
+      "d7e8",
+      "f6e6"
+    ],
+    "san": "1. Ke5 Kd7 2. Kf6 Ke8 3. Ke6",
+    "idea": "Seize Direct Opposition (1.Ke5) and outflank the defending King to clear the path for your pawn."
+  },
+  {
+    "id": "sc17",
+    "cat": "endgame",
+    "title": "3v3 Pawn Breakthrough",
+    "fen": "8/5ppp/8/5PPP/8/8/8/4K2k w - - 0 1",
+    "moves": [
+      "g5g6",
+      "f7g6",
+      "h5h6",
+      "g7h6",
+      "f5f6"
+    ],
+    "san": "1. g6! fxg6 2. h6! gxh6 3. f6",
+    "idea": "In symmetrical 3-vs-3 pawn races, sacrifice two pawns to create one unstoppable passed pawn!"
+  },
+  {
+    "id": "sc18",
+    "cat": "defense",
+    "title": "Stalemate Trap Escape",
+    "fen": "7k/8/6q1/8/8/8/5R2/7K w - - 0 1",
+    "moves": [
+      "f2f8",
+      "h8h7",
+      "f8h8"
+    ],
+    "san": "1. Rf8+ Kh7 2. Rh8+",
+    "idea": "When hopelessly down material, look for a \"desperado\" Rook sacrifice that forces Stalemate if captured!"
+  },
+  {
+    "id": "sc19",
+    "cat": "defense",
+    "title": "Luft (Breathing Room) Escape",
+    "fen": "3r2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+    "moves": [
+      "h2h3",
+      "d8d1",
+      "g1h2"
+    ],
+    "san": "1. h3! Rxd1+ 2. Kh2",
+    "idea": "Always create \"luft\" (h3 or g3) before trading Rooks so your King has an escape square and avoids Back-Rank Checkmate!"
+  },
+  {
+    "id": "sc20",
+    "cat": "defense",
+    "title": "Active Rook Counterplay",
+    "fen": "6k1/5ppp/8/8/8/8/r4PPP/R5K1 w - - 0 1",
+    "moves": [
+      "a1d1",
+      "g7g6",
+      "h2h4"
+    ],
+    "san": "1. Rd1! g6 2. h4",
+    "idea": "Never defend passively with your Rook if you can counter-attack the enemy back rank and create luft at the same time."
+  }
+];
+
 const OPENINGS = [
   {
     id: 'italian', cat: 'OPENING', name: 'Italian Game', eco: 'C50',
@@ -2293,6 +2614,64 @@ function executeUserMove(m) {
     return;
   }
 
+  if (state.mode === 'scenarios') {
+    const sc = SCENARIOS.find(s => s.id === state.activeScenarioId) || SCENARIOS[0];
+    const expectedUci = sc.moves[state.scenarioStep];
+    const playedUci = FILES[m.fc] + (8 - m.fr) + FILES[m.tc] + (8 - m.tr);
+    const fb = document.getElementById('scenario-feedback');
+    const res = state.engine.makeMove(m);
+    playMoveSound(res);
+    renderBoard();
+
+    if (expectedUci && playedUci === expectedUci) {
+      state.scenarioStep++;
+      document.getElementById('sc-step-label').textContent = `Move ${state.scenarioStep} / ${sc.moves.length}`;
+      if (state.scenarioStep < sc.moves.length) {
+        fb.className = 'mt-3 rounded-lg px-3 py-2 text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+        fb.textContent = 'Great move! Watch the response...';
+        fb.classList.remove('hidden');
+        const replyUci = sc.moves[state.scenarioStep];
+        state.aiThinking = true;
+        setTimeout(() => {
+          const fc = FILES.indexOf(replyUci[0]), fr = 8 - parseInt(replyUci[1], 10);
+          const tc = FILES.indexOf(replyUci[2]), tr = 8 - parseInt(replyUci[3], 10);
+          const rm = state.engine.getLegalMoves().find(x => x.fr === fr && x.fc === fc && x.tr === tr && x.tc === tc);
+          if (rm) {
+            const rres = state.engine.makeMove(rm);
+            playMoveSound(rres);
+            state.scenarioStep++;
+            document.getElementById('sc-step-label').textContent = `Move ${state.scenarioStep} / ${sc.moves.length}`;
+          }
+          state.aiThinking = false;
+          renderBoard();
+          if (state.scenarioStep >= sc.moves.length) {
+            SoundFX.win();
+            fb.textContent = 'Scenario mastered! Click Next Move or pick another scenario.';
+          } else {
+            fb.textContent = 'Your turn! Continue the sequence.';
+          }
+        }, 550);
+      } else {
+        SoundFX.win();
+        fb.className = 'mt-3 rounded-lg px-3 py-2 text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+        fb.textContent = 'Scenario mastered! Pick another scenario or reset to replay.';
+        fb.classList.remove('hidden');
+      }
+    } else if (expectedUci) {
+      SoundFX.error();
+      fb.className = 'mt-3 rounded-lg px-3 py-2 text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30';
+      fb.textContent = `Not the scenario move (try ${expectedUci.slice(0,2)}→${expectedUci.slice(2,4)}). Undoing automatically...`;
+      fb.classList.remove('hidden');
+      state.aiThinking = true;
+      setTimeout(() => {
+        state.engine.undo();
+        state.aiThinking = false;
+        renderBoard();
+      }, 750);
+    }
+    return;
+  }
+
   // Play / Openings mode
   const res = state.engine.makeMove(m);
   playMoveSound(res);
@@ -2338,7 +2717,7 @@ function switchMode(tab) {
 
   document.querySelectorAll('.nav-tab').forEach(b => {
     const active = b.dataset.tab === tab;
-    b.className = `nav-tab rounded-lg px-3 py-2 text-xs font-semibold transition sm:text-sm ${active ? 'bg-emerald-600 text-white' : 'text-slate-300 hover:bg-slate-800'}`;
+    b.className = `nav-tab shrink-0 rounded-lg px-3 py-2 text-xs font-semibold transition sm:text-sm ${active ? 'bg-emerald-600 text-white' : 'text-slate-300 hover:bg-slate-800'}`;
   });
 
   const homeEl = document.getElementById('home-view');
@@ -2372,6 +2751,7 @@ function switchMode(tab) {
   if (tab === 'games') loadFamousGame(state.activeGameId);
   if (tab === 'play') startNewPlayGame();
   if (tab === 'openings') loadOpening(state.activeOpeningId);
+  if (tab === 'scenarios') loadScenario(state.activeScenarioId);
 }
 
 // ==================== LEARN MODULE ====================
@@ -2730,6 +3110,60 @@ function applyOpeningStep() {
   renderBoard();
 }
 
+// ==================== SCENARIOS MODULE ====================
+function renderScenariosList() {
+  const box = document.getElementById('scenarios-list');
+  if (!box) return;
+  box.innerHTML = '';
+  const list = state.scenarioCat === 'all' ? SCENARIOS : SCENARIOS.filter(s => s.cat === state.scenarioCat);
+  const badgeColors = {
+    checking: 'text-sky-400',
+    mating: 'text-rose-400',
+    tactical: 'text-amber-400',
+    endgame: 'text-emerald-400',
+    defense: 'text-purple-400'
+  };
+  list.forEach(sc => {
+    const active = sc.id === state.activeScenarioId;
+    const btn = document.createElement('button');
+    btn.className = `rounded-xl border px-3 py-2.5 text-left text-xs transition ${
+      active ? 'border-emerald-500 bg-emerald-500/15 text-white' : 'border-slate-800 bg-slate-900/70 text-slate-300 hover:bg-slate-800'
+    }`;
+    btn.innerHTML = `<div class="text-[10px] font-mono uppercase ${badgeColors[sc.cat] || 'text-slate-400'}">${sc.cat} • ${sc.moves.length} ply</div><div class="font-bold">${sc.title}</div>`;
+    btn.addEventListener('click', () => loadScenario(sc.id));
+    box.appendChild(btn);
+  });
+}
+
+function loadScenario(id) {
+  state.activeScenarioId = id;
+  state.scenarioStep = 0;
+  const sc = SCENARIOS.find(s => s.id === id) || SCENARIOS[0];
+  document.getElementById('scenario-name').textContent = sc.title;
+  document.getElementById('scenario-badge').textContent = sc.cat.toUpperCase();
+  document.getElementById('scenario-moves-text').textContent = sc.san;
+  document.getElementById('scenario-idea').textContent = sc.idea;
+  const fb = document.getElementById('scenario-feedback');
+  if (fb) fb.classList.add('hidden');
+  renderScenariosList();
+  applyScenarioStep();
+}
+
+function applyScenarioStep() {
+  const sc = SCENARIOS.find(s => s.id === state.activeScenarioId) || SCENARIOS[0];
+  state.engine = new ChessEngine('standard');
+  state.engine.loadFEN(sc.fen);
+  for (let i = 0; i < state.scenarioStep; i++) {
+    const uci = sc.moves[i];
+    const fc = FILES.indexOf(uci[0]), fr = 8 - parseInt(uci[1], 10);
+    const tc = FILES.indexOf(uci[2]), tr = 8 - parseInt(uci[3], 10);
+    const m = state.engine.getLegalMoves().find(x => x.fr === fr && x.fc === fc && x.tr === tr && x.tc === tc);
+    if (m) state.engine.makeMove(m);
+  }
+  document.getElementById('sc-step-label').textContent = `Move ${state.scenarioStep} / ${sc.moves.length}`;
+  renderBoard();
+}
+
 // ==================== EVENT WIRING ====================
 window.addEventListener('DOMContentLoaded', () => {
   loadProgress();
@@ -2876,6 +3310,35 @@ window.addEventListener('DOMContentLoaded', () => {
       applyOpeningStep();
     }
   });
+  document.querySelectorAll('.sc-cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.scenarioCat = btn.dataset.cat;
+      document.querySelectorAll('.sc-cat-btn').forEach(b => {
+        const active = b.dataset.cat === state.scenarioCat;
+        b.className = `sc-cat-btn rounded-lg px-2.5 py-1.5 text-xs font-semibold ${active ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-300'}`;
+      });
+      const first = (state.scenarioCat === 'all' ? SCENARIOS : SCENARIOS.filter(s => s.cat === state.scenarioCat))[0];
+      if (first) loadScenario(first.id);
+      else renderScenariosList();
+    });
+  });
+
+  document.getElementById('btn-sc-prev').addEventListener('click', () => {
+    if (state.scenarioStep > 0) { state.scenarioStep--; applyScenarioStep(); }
+  });
+
+  document.getElementById('btn-sc-next').addEventListener('click', () => {
+    const sc = SCENARIOS.find(s => s.id === state.activeScenarioId) || SCENARIOS[0];
+    if (state.scenarioStep < sc.moves.length) { state.scenarioStep++; applyScenarioStep(); }
+  });
+
+  document.getElementById('btn-sc-reset').addEventListener('click', () => {
+    state.scenarioStep = 0;
+    const fb = document.getElementById('scenario-feedback');
+    if (fb) fb.classList.add('hidden');
+    applyScenarioStep();
+  });
+
   document.getElementById('btn-op-next').addEventListener('click', () => {
     const op = OPENINGS.find(o => o.id === state.activeOpeningId);
     if (op && state.openingStep < op.moves.length) {
